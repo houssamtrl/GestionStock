@@ -1,0 +1,56 @@
+﻿@page "{id?}"
+@model GestionStock.Pages.EditModel
+@{
+    ViewData["Title"] = "Edit client";
+}
+
+<h2>Les informations de client :</h2>
+
+<!-- debug visible : id reçu et message d'erreur -->
+<p><strong>Debug — id reçu =</strong> @Request.Query["id"]</p>
+
+@if (!string.IsNullOrEmpty(Model.ErrorMessage))
+{
+    <div class="alert alert-danger">@Model.ErrorMessage</div>
+}
+
+<form method="post">
+    <input type="hidden" name="id" value="@Model.ClientInfo.id" />
+
+    <div class="row mb-3">
+        <label class="col-sm-3 col-form-label">Nom</label>
+        <div class="col-sm-6">
+            <input type="text" class="form-control" name="nom" value="@Model.ClientInfo.nom" />
+        </div>
+    </div>
+
+    <div class="row mb-3">
+        <label class="col-sm-3 col-form-label">Email</label>
+        <div class="col-sm-6">
+            <input type="text" class="form-control" name="email" value="@Model.ClientInfo.email" />
+        </div>
+    </div>
+
+    <div class="row mb-3">
+        <label class="col-sm-3 col-form-label">Téléphone</label>
+        <div class="col-sm-6">
+            <input type="text" class="form-control" name="telephone" value="@Model.ClientInfo.telephone" />
+        </div>
+    </div>
+
+    <div class="row mb-3">
+        <label class="col-sm-3 col-form-label">Adresse</label>
+        <div class="col-sm-6">
+            <input type="text" class="form-control" name="adresse" value="@Model.ClientInfo.adresse" />
+        </div>
+    </div>
+
+    <div class="row mb-3">
+        <div class="offset-sm-3 col-sm-3 d-grid">
+            <button type="submit" class="btn btn-primary"> Submit </button>
+        </div>
+        <div class="col-sm-3 d-grid">
+            <a class="btn btn-outline-primary" href="/Clients" role="button">Cancel</a>
+        </div>
+    </div>
+</form>

@@ -1,0 +1,44 @@
+﻿@page
+@using System.Data.SqlClient
+@{
+    string message = "";
+    try
+    {
+        var idStr = Request.Query["id"].ToString();
+        if (!int.TryParse(idStr, out int id))
+        {
+            message = "Id manquant ou invalide dans l'URL.";
+        }
+        else
+        {
+            string cs = @"Data Source=up\SQLEXPRESS04;Initial Catalog=GestionStockDB;Integrated Security=True;";
+            using (var con = new SqlConnection(cs))
+            {
+                con.Open();
+                using (var cmd = new SqlCommand("DELETE FROM dbo.Client WHERE id=@id", con))
+                {
+                    cmd.Parameters.AddWithValue("@id", id);
+                    int rows = cmd.ExecuteNonQuery();
+                    if (rows == 0)
+                    {
+                        message = $"Aucune ligne supprimée (id={id} introuvable).";
+                    }
+                    else
+                    {
+                        // suppression OK -> rediriger vers la liste
+                        Response.Redirect("/Clients");
+                    }
+                }
+            }
+        }
+    }
+    catch (Exception ex)
+    {
+        message = "Erreur lors de la suppression : " + ex.Message;
+    }
+}
+
+@if (!string.IsNullOrEmpty(message))
+{
+    <div class="alert alert-warning">@message</div>
+}
